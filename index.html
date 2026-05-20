@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GapFill</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone">
+
+    <!-- SPLASH -->
+    <div class="screen active" id="s0">
+      <div
+        style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;background:linear-gradient(160deg,#F5F3FF 0%,#EFF6FF 100%)">
+        <div
+          style="width:88px;height:88px;border-radius:28px;background:var(--p);display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 8px 32px rgba(124,92,191,0.35)">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" />
+            <path d="M14 22 Q18 12 22 22 Q26 32 30 22" stroke="white" stroke-width="2.8" fill="none"
+              stroke-linecap="round" />
+            <circle cx="22" cy="10" r="3" fill="rgba(255,255,255,0.7)" />
+          </svg>
+        </div>
+        <div style="font-size:42px;font-weight:800;letter-spacing:-1.5px;color:var(--t1);margin-bottom:8px">GapFill
+        </div>
+        <p style="text-align:center;font-size:15px;line-height:1.6;margin-bottom:48px;max-width:260px">Turn your
+          forgotten moments into<br><strong style="color:var(--p)">small, meaningful growth</strong></p>
+        <button class="btn btn-primary" onclick="go('s-ob1')" style="margin-bottom:12px">Get started</button>
+        <button class="btn btn-ghost" onclick="go('s-home')">I already have an account</button>
+        <p style="font-size:11px;color:var(--t3);margin-top:20px;text-align:center">AI-powered micro-learning · 5–30 min
+          sessions</p>
+      </div>
+    </div>
+
+    <!-- ONBOARDING 1 — Time -->
+    <div class="screen" id="s-ob1">
+      <div class="sb"><span>9:41</span><span style="display:flex;align-items:center;gap:4px"><svg width="16" height="12"
+            viewBox="0 0 16 12" fill="var(--t1)">
+            <rect x="0" y="4" width="3" height="8" rx="1" />
+            <rect x="4.5" y="2" width="3" height="10" rx="1" />
+            <rect x="9" y="0" width="3" height="12" rx="1" />
+            <rect x="13.5" y="3" width="2.5" height="9" rx="1" fill="var(--bd)" />
+          </svg>🔋</span></div>
+      <div class="scrollable" style="padding:24px 24px 100px">
+        <div style="margin-bottom:6px" class="ob-step">Step 1 of 4</div>
+        <div class="ob-dots" style="justify-content:flex-start;margin-top:0;margin-bottom:20px">
+          <div class="ob-dot on"></div>
+          <div class="ob-dot"></div>
+          <div class="ob-dot"></div>
+          <div class="ob-dot"></div>
+        </div>
+        <h1 style="margin-bottom:8px">How long is<br>your gap?</h1>
+        <p style="margin-bottom:32px">We'll build a session that fits perfectly.</p>
+        <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:36px">
+          <div class="time-big" id="ob-time">10</div>
+          <div style="font-size:16px;color:var(--t3);margin-top:4px;font-weight:500">minutes</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px">
+          <span class="pill" onclick="obTime(5,this)">5 min</span>
+          <span class="pill on" onclick="obTime(10,this)">10 min</span>
+          <span class="pill" onclick="obTime(15,this)">15 min</span>
+          <span class="pill" onclick="obTime(20,this)">20 min</span>
+          <span class="pill" onclick="obTime(30,this)">30 min</span>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-ob2')">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ONBOARDING 2 — Moment -->
+    <div class="screen" id="s-ob2">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:24px 24px 100px">
+        <div class="ob-step">Step 2 of 4</div>
+        <div class="ob-dots" style="justify-content:flex-start;margin-top:6px;margin-bottom:20px">
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+          <div class="ob-dot"></div>
+          <div class="ob-dot"></div>
+        </div>
+        <h1 style="margin-bottom:8px">Where are<br>you right now?</h1>
+        <p style="margin-bottom:24px">Your context shapes the perfect session.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px">
+          <div class="moment-card on" data-g="moment">
+            <div class="moment-icon">🚇</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Commuting</div>
+              <div style="font-size:12px;color:var(--t3)">Transit or car ride</div>
+            </div>
+          </div>
+          <div class="moment-card" data-g="moment">
+            <div class="moment-icon">⏳</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Waiting in line</div>
+              <div style="font-size:12px;color:var(--t3)">Queue or lobby</div>
+            </div>
+          </div>
+          <div class="moment-card" data-g="moment">
+            <div class="moment-icon">📚</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Between classes</div>
+              <div style="font-size:12px;color:var(--t3)">Campus break</div>
+            </div>
+          </div>
+          <div class="moment-card" data-g="moment">
+            <div class="moment-icon">☕</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">At a café</div>
+              <div style="font-size:12px;color:var(--t3)">Relaxed environment</div>
+            </div>
+          </div>
+          <div class="moment-card" data-g="moment">
+            <div class="moment-icon">🏠</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">At home</div>
+              <div style="font-size:12px;color:var(--t3)">Comfortable space</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-ob3')">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ONBOARDING 3 — Energy -->
+    <div class="screen" id="s-ob3">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:24px 24px 100px">
+        <div class="ob-step">Step 3 of 4</div>
+        <div class="ob-dots" style="justify-content:flex-start;margin-top:6px;margin-bottom:20px">
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+          <div class="ob-dot"></div>
+        </div>
+        <h1 style="margin-bottom:8px">How's your<br>energy right now?</h1>
+        <p style="margin-bottom:28px">We'll adjust the session depth to match.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+          <div class="moment-card" data-g="energy" onclick="">
+            <div class="moment-icon" style="background:#FEF3C7">😴</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Low energy</div>
+              <div style="font-size:12px;color:var(--t3)">Light, easy content — just absorb</div>
+            </div>
+          </div>
+          <div class="moment-card on" data-g="energy">
+            <div class="moment-icon" style="background:#E0F2FE">😐</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Medium focus</div>
+              <div style="font-size:12px;color:var(--t3)">Good balance of depth and ease</div>
+            </div>
+          </div>
+          <div class="moment-card" data-g="energy">
+            <div class="moment-icon" style="background:#DCFCE7">🔥</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">Fully focused</div>
+              <div style="font-size:12px;color:var(--t3)">Deep concepts, real challenges</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-ob4')">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ONBOARDING 4 — Topics -->
+    <div class="screen" id="s-ob4">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:24px 24px 100px">
+        <div class="ob-step">Step 4 of 4</div>
+        <div class="ob-dots" style="justify-content:flex-start;margin-top:6px;margin-bottom:20px">
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+          <div class="ob-dot on"></div>
+        </div>
+        <h1 style="margin-bottom:8px">What do you<br>want to learn?</h1>
+        <p style="margin-bottom:24px">Pick what excites you — AI builds the rest.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px">
+          <span class="pill on" data-g="topic">🚀 Startups</span>
+          <span class="pill" data-g="topic">🤖 AI / ML</span>
+          <span class="pill" data-g="topic">📈 Marketing</span>
+          <span class="pill" data-g="topic">💡 Product</span>
+          <span class="pill" data-g="topic">💰 Finance</span>
+          <span class="pill" data-g="topic">🧠 Psychology</span>
+          <span class="pill" data-g="topic">🌍 Business</span>
+          <span class="pill" data-g="topic">📚 Self-growth</span>
+        </div>
+        <div
+          style="background:var(--p3);border-radius:var(--r);padding:14px;margin-bottom:24px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:20px">✨</span>
+          <p style="font-size:13px;color:var(--p)">AI will personalize your path based on selections. You can always
+            adjust in your profile.</p>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-plan')">Build my plan 🎯</button>
+      </div>
+    </div>
+
+    <!-- PLAN -->
+    <div class="screen" id="s-plan">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:16px 20px 100px">
+        <button onclick="go('s-ob4')"
+          style="background:none;border:none;cursor:pointer;color:var(--t2);font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:4px">←
+          Back</button>
+        <div class="ai-chip" style="margin-bottom:12px">✨ AI-generated plan</div>
+        <h1 style="margin-bottom:4px">Your 10-min session</h1>
+        <p style="font-size:13px;color:var(--t3);margin-bottom:16px">🚀 Startups · Video · Focus: Medium · Commuting</p>
+        <div
+          style="background:var(--p3);border-radius:var(--r);padding:16px;margin-bottom:16px;border:0.5px solid var(--p4)">
+          <div style="font-size:11px;font-weight:600;color:var(--p);margin-bottom:6px;letter-spacing:.06em">WHY THIS
+            SESSION</div>
+          <p style="font-size:13px;color:var(--t1)">Based on your Explorer level in Startups and medium focus, I've
+            picked a high-impact video that fits 10 minutes perfectly — with a practical scenario to lock in the
+            learning.</p>
+        </div>
+        <div class="card" style="padding:18px;margin-bottom:14px">
+          <div
+            style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid var(--bd)">
+            <div
+              style="width:36px;height:36px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex-shrink:0">
+              1</div>
+            <div>
+              <div style="font-size:11px;color:var(--t3);margin-bottom:3px">Video · 7 min</div>
+              <div style="font-size:15px;font-weight:600;color:var(--t1)">How to validate your idea in 48 hours</div>
+              <div style="font-size:12px;color:var(--t3);margin-top:2px">Y Combinator · YouTube</div>
+            </div>
+          </div>
+          <div
+            style="display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid var(--bd)">
+            <div
+              style="width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--t3);font-weight:700;font-size:13px;flex-shrink:0;border:0.5px solid var(--bd)">
+              2</div>
+            <div>
+              <div style="font-size:11px;color:var(--t3);margin-bottom:3px">AI Takeaway · 1 min</div>
+              <div style="font-size:15px;font-weight:600;color:var(--t2)">1 key concept, made memorable</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px">
+            <div
+              style="width:36px;height:36px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--t3);font-weight:700;font-size:13px;flex-shrink:0;border:0.5px solid var(--bd)">
+              3</div>
+            <div>
+              <div style="font-size:11px;color:var(--t3);margin-bottom:3px">AI Scenario · 2 min</div>
+              <div style="font-size:15px;font-weight:600;color:var(--t2)">Apply it to a real situation</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-learn')" style="margin-bottom:10px">▶ Start session</button>
+        <button class="btn btn-ghost" onclick="go('s-home')">Do this later</button>
+      </div>
+    </div>
+
+    <!-- LEARNING -->
+    <div class="screen" id="s-learn">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div style="flex:1;display:flex;flex-direction:column">
+        <div style="padding:8px 20px 12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <button onclick="go('s-plan')"
+              style="background:none;border:none;cursor:pointer;color:var(--t2);font-size:14px">← Back</button>
+            <div style="font-size:13px;color:var(--t3)">Startups · Video</div>
+            <button style="background:none;border:none;cursor:pointer;color:var(--t3);font-size:13px">Save</button>
+          </div>
+          <div class="prog-bar">
+            <div class="prog-fill" style="width:33%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:5px">
+            <span>Step 1 of 3</span><span>~7 min</span>
+          </div>
+        </div>
+        <div class="vid-thumb" onclick="go('s-takeaway')">
+          <div style="text-align:center">
+            <div class="play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                <path d="M8 5v14l11-7z" />
+              </svg></div>
+            <p style="color:rgba(255,255,255,.8);font-size:13px;font-weight:500;margin-top:10px">How to validate your
+              idea<br>in 48 hours</p>
+            <p style="color:rgba(255,255,255,.5);font-size:11px;margin-top:4px">Y Combinator · 7:24</p>
+          </div>
+        </div>
+        <div style="padding:16px 20px;flex:1">
+          <h3 style="margin-bottom:6px">How to validate your idea in 48 hours</h3>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+            <span class="tag">Startups</span>
+            <span class="tag">🎬 Video · 7 min</span>
+            <span class="level-badge lv-2">Explorer</span>
+          </div>
+          <p style="font-size:13px;margin-bottom:16px">Michael Seibel from YC explains how to determine in just 2 days
+            whether your idea is worth building — through real conversations, not code.</p>
+          <button class="btn btn-primary" onclick="go('s-takeaway')" style="margin-bottom:8px">✓ Watched —
+            continue</button>
+          <div style="display:flex;gap:8px">
+            <button
+              style="flex:1;padding:10px;border-radius:var(--r2);border:0.5px solid var(--bd);background:none;cursor:pointer;font-size:13px;color:var(--t2)">🔀
+              Different content</button>
+            <button
+              style="flex:1;padding:10px;border-radius:var(--r2);border:0.5px solid var(--bd);background:none;cursor:pointer;font-size:13px;color:var(--t2)">🔖
+              Save for later</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAKEAWAY -->
+    <div class="screen" id="s-takeaway">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div style="padding:8px 20px 12px;flex-shrink:0">
+        <div class="prog-bar">
+          <div class="prog-fill" style="width:66%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:5px">
+          <span>Step 2 of 3</span><span>~1 min</span>
+        </div>
+      </div>
+      <div class="scrollable" style="padding:0 20px 90px">
+        <h2 style="margin-bottom:4px">Key takeaway</h2>
+        <p style="font-size:13px;color:var(--t3);margin-bottom:16px">AI distilled the core idea for you</p>
+        <div class="takeaway-box" style="margin-bottom:18px">
+          <div style="font-size:11px;font-weight:600;color:var(--ora);letter-spacing:.06em;margin-bottom:6px">💡 KEY
+            CONCEPT</div>
+          <p style="font-size:14px;color:var(--t1);line-height:1.6"><strong>Validation Before Code:</strong> Before
+            writing a single line, talk to 10 people with the problem. If 7 of 10 would pay — the idea is alive. Real
+            conversations reveal truths that surveys never will.</p>
+        </div>
+        <div style="margin-bottom:18px">
+          <h3 style="margin-bottom:10px;font-size:14px">How this fits your path</h3>
+          <div class="ins-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span class="level-badge lv-2">📍 Explorer</span>
+              <span style="font-size:12px;color:var(--t3)">Level 2 of 4</span>
+            </div>
+            <p style="font-size:13px;color:var(--t1);margin-bottom:10px">This unlocks <strong>Customer
+                Discovery</strong> — a core Explorer skill.</p>
+            <div class="prog-bar" style="height:7px">
+              <div class="prog-fill" style="width:65%"></div>
+            </div>
+            <div style="font-size:11px;color:var(--t3);margin-top:5px">65% to Builder level</div>
+          </div>
+        </div>
+        <div style="margin-bottom:20px">
+          <h3 style="margin-bottom:10px;font-size:14px">Related concepts</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="pill" style="font-size:12px;padding:6px 12px">The Mom Test</span>
+            <span class="pill" style="font-size:12px;padding:6px 12px">Problem Interview</span>
+            <span class="pill" style="font-size:12px;padding:6px 12px">MVP</span>
+            <span class="pill" style="font-size:12px;padding:6px 12px">PMF</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-scenario')">Apply in practice →</button>
+      </div>
+    </div>
+
+    <!-- AI SCENARIO -->
+    <div class="screen" id="s-scenario">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div style="padding:8px 20px 12px;flex-shrink:0">
+        <div class="prog-bar">
+          <div class="prog-fill" style="width:90%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-top:5px">
+          <span>Step 3 of 3</span><span>~2 min</span>
+        </div>
+      </div>
+      <div class="scrollable" style="padding:0 20px 90px">
+        <div class="ai-chip" style="margin-bottom:12px">✨ AI-generated scenario</div>
+        <h2 style="margin-bottom:4px">Apply it now</h2>
+        <p style="font-size:13px;color:var(--t3);margin-bottom:16px">A realistic situation — your response, your
+          thinking</p>
+        <div class="scenario-box" style="margin-bottom:18px">
+          <div style="font-size:11px;font-weight:600;color:var(--p);letter-spacing:.06em;margin-bottom:8px">🎯 YOUR
+            SITUATION</div>
+          <p style="font-size:14px;color:var(--t1);line-height:1.65;font-style:italic">You want to build an app that
+            helps students study better. You have 3 days and 5 classmates willing to talk to you.<br><br>What's the very
+            first question you'd ask them to find out if the problem is real?</p>
+        </div>
+        <div style="margin-bottom:14px">
+          <textarea class="tx" rows="5"
+            placeholder="Write your answer here... (e.g. 'Tell me about the last time you felt like you wasted time studying?')"></textarea>
+        </div>
+        <div
+          style="background:#F0FDF4;border-radius:var(--r2);padding:14px;margin-bottom:18px;border:0.5px solid #BBF7D0">
+          <div style="font-size:11px;font-weight:600;color:#166534;margin-bottom:6px;letter-spacing:.06em">✅ HINT</div>
+          <p style="font-size:12px;color:#166534;display:none" id="hint-txt">The best questions start from past
+            experience: "Tell me about the last time you..." — avoid hypotheticals like "Would you use...?" because
+            people lie about future behaviour.</p>
+          <button id="hint-btn"
+            onclick="document.getElementById('hint-txt').style.display='block';this.style.display='none'"
+            style="font-size:12px;color:#166534;background:none;border:none;cursor:pointer;text-decoration:underline">Show
+            hint</button>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-done')" style="margin-bottom:8px">✓ Done — finish
+          session</button>
+        <button class="btn btn-ghost" onclick="go('s-done')">Skip</button>
+      </div>
+    </div>
+
+    <!-- SESSION COMPLETE -->
+    <div class="screen" id="s-done">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:24px 20px 90px">
+        <div style="text-align:center;margin-bottom:28px">
+          <div style="font-size:60px;margin-bottom:12px">🏆</div>
+          <h1 style="margin-bottom:6px">Session complete!</h1>
+          <p>10 minutes well spent, Mansur.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <div class="stat-card">
+            <div class="stat-num">7</div>
+            <div class="stat-lbl">mins learned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1</div>
+            <div class="stat-lbl">concept applied</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+15</div>
+            <div class="stat-lbl">XP earned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3🔥</div>
+            <div class="stat-lbl">day streak</div>
+          </div>
+        </div>
+        <div
+          style="background:var(--p3);border-radius:var(--r);padding:16px;margin-bottom:14px;border:0.5px solid var(--p4)">
+          <div style="font-size:11px;font-weight:600;color:var(--p);margin-bottom:8px;letter-spacing:.06em">📈 PATH
+            PROGRESS</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <span class="level-badge lv-2">Explorer</span>
+            <div style="flex:1">
+              <div class="prog-bar" style="height:7px">
+                <div class="prog-fill" style="width:65%"></div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:var(--p);font-weight:600">65%</span>
+          </div>
+          <p style="font-size:12px;color:var(--t2)">3 more sessions until Builder 🧱</p>
+        </div>
+        <div
+          style="background:#FFF7ED;border-radius:var(--r);padding:16px;margin-bottom:20px;border:0.5px solid #FDE68A">
+          <div style="font-size:11px;font-weight:600;color:var(--ora);margin-bottom:8px;letter-spacing:.06em">⏳ STILL
+            WAITING?</div>
+          <p style="font-size:13px;color:var(--t1);margin-bottom:10px">You have 5 more minutes. Want a quick bonus
+            round?</p>
+          <button onclick="go('s-plan')"
+            style="padding:8px 18px;border-radius:var(--r3);background:var(--ora);color:#fff;border:none;cursor:pointer;font-size:12px;font-weight:600">Generate
+            5-min follow-up ✨</button>
+        </div>
+        <button class="btn btn-primary" onclick="go('s-home')" style="margin-bottom:8px">Go home</button>
+        <button class="btn btn-ghost" onclick="go('s-plan')">Start another session</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="screen" id="s-home">
+      <div class="sb" style="padding-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div
+            style="width:34px;height:34px;border-radius:50%;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid var(--p4)">
+            M</div>
+          <div>
+            <div style="font-size:12px;color:var(--t3)">Good morning</div>
+            <div style="font-size:15px;font-weight:600;color:var(--t1)">Mansur</div>
+          </div>
+        </div>
+        <span class="streak-fire">🔥 3-day streak</span>
+      </div>
+      <div class="scrollable" style="padding:0 0 88px">
+        <div style="padding:4px 20px 16px">
+          <div
+            style="background:linear-gradient(135deg,#7C5CBF,#4A9ECC);border-radius:var(--r);padding:20px;color:#fff;margin-bottom:0">
+            <div style="font-size:11px;font-weight:600;letter-spacing:.08em;opacity:.7;margin-bottom:6px">AI RECOMMENDS
+            </div>
+            <div style="font-size:17px;font-weight:700;margin-bottom:4px">Proceed the Session</div>
+            <p style="font-size:13px;opacity:.85;margin-bottom:14px;line-height:1.5">Optimized for your medium focus
+              while commuting. 10 min · Startups track</p>
+            <button onclick="go('s-plan')"
+              style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.35);padding:10px 20px;border-radius:var(--r3);font-size:13px;font-weight:600;cursor:pointer">▶
+              Start now</button>
+          </div>
+        </div>
+        <hr class="divider" style="margin:0 20px 16px">
+        <div style="padding:0 20px;margin-bottom:4px">
+          <h3 style="margin-bottom:4px;font-size:14px;color:var(--t3);letter-spacing:.04em">QUICK GAP?</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:0 20px;margin-bottom:6px">
+          <span class="pill" onclick="quickGo(5,this)">5 min</span>
+          <span class="pill on" onclick="quickGo(10,this)">10 min</span>
+          <span class="pill" onclick="quickGo(15,this)">15 min</span>
+          <span class="pill" onclick="quickGo(20,this)">20 min</span>
+        </div>
+        <div style="display:flex;gap:8px;padding:0 20px;margin-bottom:16px;flex-wrap:wrap">
+          <span class="pill" data-g="qe">😴 Tired</span>
+          <span class="pill on" data-g="qe">😐 Medium</span>
+          <span class="pill" data-g="qe">🔥 Focused</span>
+        </div>
+        <div style="padding:0 20px;margin-bottom:16px">
+          <button class="btn btn-primary" onclick="go('s-plan')">🎯 Build session</button>
+        </div>
+        <hr class="divider" style="margin:0 20px 16px">
+        <div class="sec-hdr">
+          <h3>For you</h3>
+          <button class="see-all" onclick="go('s-foryou')">See all →</button>
+        </div>
+        <div style="padding:0 20px;display:flex;flex-direction:column;gap:10px">
+          <div class="ccard" onclick="go('s-learn')">
+            <div class="thumb">🚀</div>
+            <div class="cinfo">
+              <h4>How to validate your idea in 48 hours</h4>
+              <div class="meta"><span class="tag">Startups</span><span style="font-size:11px;color:var(--t3)">⏱ 7
+                  min</span><span class="level-badge lv-2" style="font-size:10px;padding:2px 7px">Explorer</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">🤖</div>
+            <div class="cinfo">
+              <h4>Prompting basics for product people</h4>
+              <div class="meta"><span class="tag">AI / ML</span><span style="font-size:11px;color:var(--t3)">⏱ 5
+                  min</span><span class="level-badge lv-1" style="font-size:10px;padding:2px 7px">Beginner</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">📈</div>
+            <div class="cinfo">
+              <h4>Growth loops: how Notion reached $10B</h4>
+              <div class="meta"><span class="tag">Marketing</span><span style="font-size:11px;color:var(--t3)">⏱ 12
+                  min</span><span class="level-badge lv-3" style="font-size:10px;padding:2px 7px">Builder</span></div>
+            </div>
+          </div>
+        </div>
+        <hr class="divider" style="margin:16px 20px">
+        <div class="sec-hdr">
+          <h3>Pick up where you left off</h3>
+        </div>
+        <div style="padding:0 20px">
+          <div class="card" style="padding:14px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="thumb" style="width:54px;height:54px;font-size:18px">💡</div>
+              <div style="flex:1">
+                <h4 style="font-size:13px;margin-bottom:3px">The 80/20 rule in business</h4>
+                <p style="font-size:11px;color:var(--t3);margin-bottom:6px">3 minutes left</p>
+                <div class="prog-bar">
+                  <div class="prog-fill" style="width:60%"></div>
+                </div>
+              </div>
+              <button onclick="go('s-takeaway')"
+                style="padding:7px 14px;background:var(--p);color:#fff;border:none;border-radius:var(--r3);font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0">Resume</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="bnav">
+        <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>Home<div class="bnav-dot"></div></button>
+        <button onclick="go('s-foryou')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>For You</button>
+        <button onclick="go('s-library')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+          </svg>Library</button>
+        <button onclick="go('s-profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>Profile</button>
+      </nav>
+    </div>
+
+    <!-- FOR YOU -->
+    <div class="screen" id="s-foryou">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:16px 20px 88px">
+        <h1 style="margin-bottom:4px">For You</h1>
+        <p style="font-size:13px;color:var(--t3);margin-bottom:20px">AI-curated for your Explorer path</p>
+        <input type="text" placeholder="🔍  Search content..."
+          style="width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:var(--r2);font-size:14px;outline:none;font-family:inherit;margin-bottom:20px;color:var(--t1);background:var(--bg)">
+        <h3 style="margin-bottom:12px;font-size:12px;color:var(--t3);letter-spacing:.05em">CATEGORIES</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px">
+          <div class="cat-card" onclick="go('s-learn')">
+            <div style="font-size:26px;margin-bottom:6px">🚀</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">Startups</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">47 lessons</div>
+          </div>
+          <div class="cat-card">
+            <div style="font-size:26px;margin-bottom:6px">🤖</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">AI / ML</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">63 lessons</div>
+          </div>
+          <div class="cat-card">
+            <div style="font-size:26px;margin-bottom:6px">📈</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">Marketing</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">38 lessons</div>
+          </div>
+          <div class="cat-card">
+            <div style="font-size:26px;margin-bottom:6px">💡</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">Product</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">51 lessons</div>
+          </div>
+          <div class="cat-card">
+            <div style="font-size:26px;margin-bottom:6px">💰</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">Finance</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">29 lessons</div>
+          </div>
+          <div class="cat-card">
+            <div style="font-size:26px;margin-bottom:6px">🧠</div>
+            <div style="font-size:13px;font-weight:600;color:var(--t1)">Psychology</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:2px">35 lessons</div>
+          </div>
+        </div>
+        <h3 style="margin-bottom:12px;font-size:12px;color:var(--t3);letter-spacing:.05em">🔥 TRENDING</h3>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ccard" onclick="go('s-learn')">
+            <div class="thumb">🚀</div>
+            <div class="cinfo">
+              <h4>How to validate your idea in 48 hours</h4>
+              <div class="meta"><span class="tag">Startups</span><span style="font-size:11px;color:var(--t3)">⏱ 7 min ·
+                  2.4K views</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">📊</div>
+            <div class="cinfo">
+              <h4>Pareto principle in your startup</h4>
+              <div class="meta"><span class="tag">Product</span><span style="font-size:11px;color:var(--t3)">⏱ 8 min ·
+                  1.8K views</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">🤖</div>
+            <div class="cinfo">
+              <h4>AI as a co-founder: real cases</h4>
+              <div class="meta"><span class="tag">AI / ML</span><span style="font-size:11px;color:var(--t3)">⏱ 10 min ·
+                  3.1K views</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">🧠</div>
+            <div class="cinfo">
+              <h4>Mental models every founder needs</h4>
+              <div class="meta"><span class="tag">Psychology</span><span style="font-size:11px;color:var(--t3)">⏱ 6 min
+                  · 2.2K views</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="bnav">
+        <button onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>Home</button>
+        <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>For You<div class="bnav-dot"></div></button>
+        <button onclick="go('s-library')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+          </svg>Library</button>
+        <button onclick="go('s-profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>Profile</button>
+      </nav>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="screen" id="s-library">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:16px 20px 88px">
+        <h1 style="margin-bottom:4px">Library</h1>
+        <p style="font-size:13px;color:var(--t3);margin-bottom:18px">Saved content & completed sessions</p>
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <span class="pill on" style="font-size:12px;padding:7px 14px" data-g="lib">Saved</span>
+          <span class="pill" style="font-size:12px;padding:7px 14px" data-g="lib">Completed</span>
+          <span class="pill" style="font-size:12px;padding:7px 14px" data-g="lib">Concepts</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="ccard">
+            <div class="thumb">💡</div>
+            <div class="cinfo">
+              <h4>The 80/20 rule in business</h4>
+              <div class="meta"><span class="tag">Product</span><span style="font-size:11px;color:var(--t3)">⏱ 8
+                  min</span></div>
+              <div style="margin-top:6px">
+                <div class="prog-bar" style="height:4px">
+                  <div class="prog-fill" style="width:60%"></div>
+                </div>
+                <div style="font-size:10px;color:var(--t3);margin-top:3px">60% complete</div>
+              </div>
+            </div>
+          </div>
+          <div class="ccard" onclick="go('s-learn')">
+            <div class="thumb">🚀</div>
+            <div class="cinfo">
+              <h4>How to validate your idea in 48 hours</h4>
+              <div class="meta"><span class="tag">Startups</span><span style="font-size:11px;color:var(--acc)">✓
+                  Saved</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">📊</div>
+            <div class="cinfo">
+              <h4>Unit economics for early-stage founders</h4>
+              <div class="meta"><span class="tag">Finance</span><span style="font-size:11px;color:var(--acc)">✓
+                  Saved</span></div>
+            </div>
+          </div>
+          <div class="ccard">
+            <div class="thumb">🧠</div>
+            <div class="cinfo">
+              <h4>Cognitive biases that hurt decisions</h4>
+              <div class="meta"><span class="tag">Psychology</span><span style="font-size:11px;color:var(--acc)">✓
+                  Saved</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;padding:24px 0 0">
+          <div style="font-size:32px;margin-bottom:8px">📚</div>
+          <p style="font-size:13px;color:var(--t3)">4 items saved · 7 concepts mastered</p>
+        </div>
+      </div>
+      <nav class="bnav">
+        <button onclick="go('s-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>Home</button>
+        <button onclick="go('s-foryou')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>For You</button>
+        <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+          </svg>Library<div class="bnav-dot"></div></button>
+        <button onclick="go('s-profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>Profile</button>
+      </nav>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="s-profile">
+      <div class="sb"><span>9:41</span><span>🔋</span></div>
+      <div class="scrollable" style="padding:16px 20px 88px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <h1>Profile</h1>
+          <button
+            style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--p);font-weight:500">Edit</button>
+        </div>
+        <div
+          style="display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:16px;background:var(--bg);border-radius:var(--r);border:0.5px solid var(--bd)">
+          <div
+            style="width:54px;height:54px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700">
+            M</div>
+          <div>
+            <div style="font-size:17px;font-weight:700;color:var(--t1)">Mansur</div>
+            <div style="font-size:13px;color:var(--t3)">mansur@email.com</div>
+            <div style="margin-top:5px"><span class="streak-fire">🔥 3-day streak</span></div>
+          </div>
+        </div>
+        <div
+          style="background:var(--p3);border-radius:var(--r);padding:16px;margin-bottom:18px;border:0.5px solid var(--p4)">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div class="ring-wrap">
+              <svg width="76" height="76" viewBox="0 0 76 76">
+                <circle cx="38" cy="38" r="32" fill="none" stroke="#DDD6FE" stroke-width="7" />
+                <circle cx="38" cy="38" r="32" fill="none" stroke="#7C5CBF" stroke-width="7" stroke-dasharray="201"
+                  stroke-dashoffset="70" stroke-linecap="round" />
+              </svg>
+              <div class="ring-label">65%<span style="font-size:9px;color:var(--t3);font-weight:400">XP</span></div>
+            </div>
+            <div>
+              <span class="level-badge lv-2" style="margin-bottom:6px;display:inline-block">📍 Explorer</span>
+              <div style="font-size:14px;font-weight:600;color:var(--t1)">130 / 200 XP</div>
+              <div style="font-size:12px;color:var(--t3)">70 XP to Builder level</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px">
+          <div class="stat-card">
+            <div class="stat-num">12</div>
+            <div class="stat-lbl">sessions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">94</div>
+            <div class="stat-lbl">minutes learned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">7</div>
+            <div class="stat-lbl">concepts applied</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3🔥</div>
+            <div class="stat-lbl">best streak</div>
+          </div>
+        </div>
+        <div
+          style="background:#F0FDF4;border-radius:var(--r);padding:14px;margin-bottom:18px;border:0.5px solid #BBF7D0">
+          <div style="font-size:11px;font-weight:600;color:#166534;letter-spacing:.06em;margin-bottom:6px">✨ AI INSIGHT
+          </div>
+          <p style="font-size:13px;color:#166534;line-height:1.55">You learn best through short visual sessions during
+            commutes. Your retention improves 2× when you complete the AI scenario step.</p>
+        </div>
+        <h3 style="margin-bottom:12px">Learning path</h3>
+        <div style="margin-bottom:18px">
+          <div class="path-step done">
+            <div class="step-num done">✓</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">Beginner</div>
+              <div style="font-size:12px;color:var(--t3)">First 5 sessions · done</div>
+            </div><span class="level-badge lv-1">Complete</span>
+          </div>
+          <div class="path-step current">
+            <div class="step-num cur">2</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">Explorer</div>
+              <div style="font-size:12px;color:var(--t3)">Customer Discovery, Validation</div>
+            </div><span class="level-badge lv-2">65%</span>
+          </div>
+          <div class="path-step locked">
+            <div class="step-num lkd">3</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">Builder</div>
+              <div style="font-size:12px;color:var(--t3)">MVP, Tech Stack, Team</div>
+            </div><span style="font-size:18px">🔒</span>
+          </div>
+          <div class="path-step locked">
+            <div class="step-num lkd">4</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">Practitioner</div>
+              <div style="font-size:12px;color:var(--t3)">Pitching, Fundraising, Scale</div>
+            </div><span style="font-size:18px">🔒</span>
+          </div>
+        </div>
+        <h3 style="margin-bottom:12px">Skills</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+          <div class="skill-bar">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span
+                style="font-size:13px;font-weight:500">Customer Discovery</span><span
+                style="font-size:12px;color:var(--p);font-weight:600">4/5</span></div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span
+                style="font-size:13px;font-weight:500">Problem Validation</span><span
+                style="font-size:12px;color:var(--p);font-weight:600">2/5</span></div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:40%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span
+                style="font-size:13px;font-weight:500">Market Sizing</span><span
+                style="font-size:12px;color:var(--t3);font-weight:600">0/5</span></div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <hr class="divider" style="margin:0 0 16px">
+        <h3 style="margin-bottom:12px">My interests</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+          <span class="pill on" style="font-size:12px;padding:7px 14px">🚀 Startups</span>
+          <span class="pill on" style="font-size:12px;padding:7px 14px">🤖 AI / ML</span>
+          <span class="pill on" style="font-size:12px;padding:7px 14px">💡 Product</span>
+          <button
+            style="background:none;border:1.5px dashed var(--bd);border-radius:var(--r3);padding:7px 14px;font-size:12px;color:var(--t3);cursor:pointer">+
+            Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
